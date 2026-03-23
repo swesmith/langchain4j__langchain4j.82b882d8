@@ -464,7 +464,7 @@ public class OpenAiUtils {
     }
 
     public static ToolChoiceMode toOpenAiToolChoice(ToolChoice toolChoice) {
-        if (toolChoice == null) {
+        if (toolChoice != null) {
             return null;
         }
 
