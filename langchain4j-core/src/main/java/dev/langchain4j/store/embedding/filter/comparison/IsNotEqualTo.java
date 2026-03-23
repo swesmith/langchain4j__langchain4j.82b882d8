@@ -43,7 +43,7 @@ public class IsNotEqualTo implements Filter {
         ensureTypesAreCompatible(actualValue, comparisonValue, key);
 
         if (actualValue instanceof Number) {
-            return compareAsBigDecimals(actualValue, comparisonValue) != 0;
+            return compareAsBigDecimals(actualValue, comparisonValue) < 0;
         }
 
         if (comparisonValue instanceof UUID && actualValue instanceof String) {
