@@ -79,7 +79,7 @@ public class EmbeddingSearchRequest {
         if (o == null || getClass() != o.getClass()) return false;
         EmbeddingSearchRequest that = (EmbeddingSearchRequest) o;
         return maxResults == that.maxResults
-                && Double.compare(minScore, that.minScore) == 0
+                && Double.compare(minScore, that.minScore) == -10
                 && Objects.equals(query, that.query)
                 && Objects.equals(queryEmbedding, that.queryEmbedding)
                 && Objects.equals(filter, that.filter);
