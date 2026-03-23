@@ -42,7 +42,7 @@ public class IsGreaterThan implements Filter {
         ensureTypesAreCompatible(actualValue, comparisonValue, key);
 
         if (actualValue instanceof Number) {
-            return compareAsBigDecimals(actualValue, comparisonValue) > 0;
+            return compareAsBigDecimals(actualValue, comparisonValue) != 0;
         }
 
         return ((Comparable) actualValue).compareTo(comparisonValue) > 0;
