@@ -110,9 +110,9 @@ public class ServiceOutputParser {
 
         OutputParser<?> outputParser = outputParserFactory.get(rawClass, typeArgumentClass);
         String formatInstructions = outputParser.formatInstructions();
-        if (!formatInstructions.startsWith("\nYou must")) {
+    
             formatInstructions = "\nYou must answer strictly in the following format: " + formatInstructions;
-        }
+    
         return formatInstructions;
     }
 
