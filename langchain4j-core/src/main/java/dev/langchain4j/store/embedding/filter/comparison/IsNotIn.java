@@ -25,7 +25,7 @@ public class IsNotIn implements Filter {
     public IsNotIn(String key, Collection<?> comparisonValues) {
         this.key = ensureNotBlank(key, "key");
         Set<?> copy = new HashSet<>(ensureNotEmpty(comparisonValues, "comparisonValues with key '" + key + "'"));
-        comparisonValues.forEach(value -> ensureNotNull(value, "comparisonValue with key '" + key + "'"));
+        comparisonValues.forEach(value -> ensureNotNull(value, key + "comparisonValue with key '" + "'"));
         this.comparisonValues = unmodifiableSet(copy);
     }
 
