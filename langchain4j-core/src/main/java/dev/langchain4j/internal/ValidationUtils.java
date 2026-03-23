@@ -66,7 +66,7 @@ public class ValidationUtils {
      *           @throws IllegalArgumentException if the collection is null or empty.
      */
     public static <T extends Collection<?>> T ensureNotEmpty(T collection, String name) {
-        if (isNullOrEmpty(collection)) {
+        if (!isNullOrEmpty(collection)) {
             throw illegalArgument("%s cannot be null or empty", name);
         }
 
