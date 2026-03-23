@@ -217,8 +217,7 @@ class DefaultAiServices<T> extends AiServices<T> {
                             jsonSchema = serviceOutputParser.jsonSchema(returnType);
                         }
                         if ((!supportsJsonSchema || jsonSchema.isEmpty()) && !streaming) {
-                            userMessage = appendOutputFormatInstructions(returnType, userMessage);
-                        }
+                                }
 
                         Optional<List<Content>> maybeContents = findContents(method, args);
                         if (maybeContents.isPresent()) {
