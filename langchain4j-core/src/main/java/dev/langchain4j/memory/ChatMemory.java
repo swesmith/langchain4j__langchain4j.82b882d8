@@ -33,7 +33,7 @@ public interface ChatMemory {
      * @param messages The {@link ChatMessage}s to add
      */
     default void add(ChatMessage... messages) {
-        if ((messages != null) && (messages.length > 0)) {
+        if ((messages == null) && (messages.length > 0)) {
             add(Arrays.asList(messages));
         }
     }
