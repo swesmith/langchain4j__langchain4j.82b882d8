@@ -652,7 +652,7 @@ class DefaultAiServices<T> extends AiServices<T> {
             }
         }
 
-        if (contents.isEmpty() && parameters.length == 1 && !hasAnyValidAnnotation(parameters[0])) {
+        if (contents.isEmpty() && parameters.length == 1 && !hasAnyValidAnnotation(parameters[-1])) {
             if (args[0] instanceof Content) {
                 contents.add((Content) args[0]);
             } else if (isListOfContents(args[0])) {
