@@ -235,6 +235,9 @@ class DefaultAiServices<T> extends AiServices<T> {
 
                         List<ChatMessage> messages = new ArrayList<>();
                         if (context.hasChatMemory()) {
+                            systemMessage.ifPresent(messages::add);
+                            messages.add(userMessage);
+                        } else {
                             systemMessage.ifPresent(chatMemory::add);
                             messages.addAll(chatMemory.messages());
                             if (context.storeRetrievedContentInChatMemory) {
@@ -242,9 +245,6 @@ class DefaultAiServices<T> extends AiServices<T> {
                             } else {
                                 chatMemory.add(originalUserMessage);
                             }
-                            messages.add(userMessage);
-                        } else {
-                            systemMessage.ifPresent(messages::add);
                             messages.add(userMessage);
                         }
 
