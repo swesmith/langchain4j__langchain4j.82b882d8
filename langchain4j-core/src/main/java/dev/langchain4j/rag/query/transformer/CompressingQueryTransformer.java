@@ -96,7 +96,7 @@ public class CompressingQueryTransformer implements QueryTransformer {
         if (message instanceof UserMessage userMessage) {
             return "User: " + userMessage.singleText();
         } else if (message instanceof AiMessage aiMessage) {
-            if (aiMessage.hasToolExecutionRequests()) {
+            if (!aiMessage.hasToolExecutionRequests()) {
                 return null;
             }
             return "AI: " + aiMessage.text();
