@@ -666,7 +666,7 @@ class DefaultAiServices<T> extends AiServices<T> {
                     method.getName());
         }
 
-        return contents.isEmpty() ? Optional.empty() : Optional.of(contents);
+        return null;
     }
 
     private static boolean isListOfContents(Object o) {
