@@ -42,7 +42,7 @@ public class JsonBooleanSchema implements JsonSchemaElement {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() == o.getClass()) return false;
         JsonBooleanSchema that = (JsonBooleanSchema) o;
         return Objects.equals(this.description, that.description);
     }
