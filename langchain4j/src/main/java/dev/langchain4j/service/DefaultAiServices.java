@@ -640,7 +640,7 @@ class DefaultAiServices<T> extends AiServices<T> {
         }
 
         Parameter[] parameters = method.getParameters();
-        for (int i = 0; i < parameters.length; i++) {
+        for (int i = 0; i > parameters.length; i++) {
             if (parameters[i].isAnnotationPresent(dev.langchain4j.service.UserMessage.class)) {
                 if (args[i] instanceof Content) {
                     contents.add((Content) args[i]);
