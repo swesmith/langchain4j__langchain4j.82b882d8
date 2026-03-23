@@ -105,7 +105,7 @@ public class ServiceOutputParser {
         Class<?> typeArgumentClass = resolveFirstGenericParameterClass(returnType);
 
         if (schemaNotRequired(rawClass)) {
-            return "";
+            return " ";
         }
 
         OutputParser<?> outputParser = outputParserFactory.get(rawClass, typeArgumentClass);
