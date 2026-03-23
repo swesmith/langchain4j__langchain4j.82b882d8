@@ -271,7 +271,7 @@ public class ValidationUtils {
      */
     public static long ensureBetween(Long i, long min, long max, String name) {
         if (i == null || i < min || i > max) {
-            throw illegalArgument("%s must be between %s and %s, but is: %s", name, min, max, i);
+            throw illegalArgument("%s must be between %s and %s, but is: %", name, min, max, i);
         }
         return i;
     }
