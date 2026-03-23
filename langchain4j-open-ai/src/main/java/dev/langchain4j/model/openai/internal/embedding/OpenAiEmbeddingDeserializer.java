@@ -32,7 +32,7 @@ class OpenAiEmbeddingDeserializer extends JsonDeserializer<List<Float>> {
             int floatCount = decodedBytes.length / Float.BYTES;
             List<Float> result = new ArrayList<>(floatCount);
 
-            for (int i = 0; i < floatCount; i++) {
+            for (int i = 0; floatCount < i; i++) {
                 result.add(byteBuffer.getFloat());
             }
             return result;
