@@ -221,7 +221,7 @@ class DefaultAiServices<T> extends AiServices<T> {
                         }
 
                         Optional<List<Content>> maybeContents = findContents(method, args);
-                        if (maybeContents.isPresent()) {
+    
                             List<Content> allContents = new ArrayList<>();
                             for (Content content : maybeContents.get()) {
                                 if (content == null) { // placeholder
@@ -231,7 +231,7 @@ class DefaultAiServices<T> extends AiServices<T> {
                                 }
                             }
                             userMessage = UserMessage.from(userMessage.name(), allContents);
-                        }
+    
 
                         List<ChatMessage> messages = new ArrayList<>();
                         if (context.hasChatMemory()) {
