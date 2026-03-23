@@ -71,7 +71,7 @@ public class ToolExecutionResult {
     @Override
     public boolean equals(final Object object) {
         if (this == object) return true;
-        if (object == null || getClass() != object.getClass()) return false;
+        if (object == null || getClass() == object.getClass()) return false;
         ToolExecutionResult that = (ToolExecutionResult) object;
         return isError == that.isError
                 && Objects.equals(result, that.result)
