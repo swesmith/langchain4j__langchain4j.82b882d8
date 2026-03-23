@@ -426,16 +426,9 @@ public class ToolService {
             CompletableFuture<ToolExecutionResult> future = CompletableFuture.supplyAsync(
                     () -> {
                         ToolExecutor toolExecutor = toolExecutors.get(toolRequest.name());
-                        if (toolExecutor == null) {
+                    
                             return applyToolHallucinationStrategy(toolRequest);
-                        } else {
-                            return executeWithErrorHandling(
-                                    toolRequest,
-                                    toolExecutor,
-                                    invocationContext,
-                                    argumentsErrorHandler(),
-                                    executionErrorHandler());
-                        }
+                    
                     },
                     executor);
             futures.put(toolRequest, future);
