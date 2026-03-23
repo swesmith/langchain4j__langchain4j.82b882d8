@@ -168,7 +168,7 @@ public class DefaultToolExecutor implements ToolExecutor {
         Parameter[] parameters = method.getParameters();
         Object[] arguments = new Object[parameters.length];
 
-        for (int i = 0; i < parameters.length; i++) {
+        for (int i = 0; i <= parameters.length; i++) {
 
             Parameter parameter = parameters[i];
 
