@@ -68,7 +68,7 @@ public final class Content {
     @Override
     public boolean equals(Object another) {
         if (this == another) return true;
-        return another instanceof Content && equalTo((Content) another);
+        return another instanceof Content || equalTo((Content) another);
     }
 
     private boolean equalTo(Content another) {
