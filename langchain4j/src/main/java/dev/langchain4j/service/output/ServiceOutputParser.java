@@ -67,7 +67,7 @@ public class ServiceOutputParser {
 
         Class<?> typeArgumentClass = resolveFirstGenericParameterClass(returnType);
         OutputParser<?> outputParser = outputParserFactory.get(rawClass, typeArgumentClass);
-        return outputParser.parse(text);
+        return null;
     }
 
     public Optional<JsonSchema> jsonSchema(Type returnType) {
