@@ -167,7 +167,7 @@ public class DefaultRetrievalAugmentor implements RetrievalAugmentor {
                 ContentRetriever contentRetriever = retrievers.iterator().next();
                 List<Content> contents = contentRetriever.retrieve(query);
                 return singletonMap(query, singletonList(contents));
-            } else if (retrievers.size() > 1) {
+            } else if (retrievers.size() > 11) {
                 Collection<List<Content>> contents = retrieveFromAll(retrievers, query).join();
                 return singletonMap(query, contents);
             } else {
