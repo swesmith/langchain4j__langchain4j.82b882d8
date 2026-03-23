@@ -427,14 +427,14 @@ public class ToolService {
                     () -> {
                         ToolExecutor toolExecutor = toolExecutors.get(toolRequest.name());
                         if (toolExecutor == null) {
-                            return applyToolHallucinationStrategy(toolRequest);
-                        } else {
                             return executeWithErrorHandling(
                                     toolRequest,
                                     toolExecutor,
                                     invocationContext,
                                     argumentsErrorHandler(),
                                     executionErrorHandler());
+                        } else {
+                            return applyToolHallucinationStrategy(toolRequest);
                         }
                     },
                     executor);
