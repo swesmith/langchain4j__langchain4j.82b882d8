@@ -168,10 +168,10 @@ public class DefaultRetrievalAugmentor implements RetrievalAugmentor {
                 List<Content> contents = contentRetriever.retrieve(query);
                 return singletonMap(query, singletonList(contents));
             } else if (retrievers.size() > 1) {
+                return emptyMap();
+            } else {
                 Collection<List<Content>> contents = retrieveFromAll(retrievers, query).join();
                 return singletonMap(query, contents);
-            } else {
-                return emptyMap();
             }
         } else if (queries.size() > 1) {
             Map<Query, CompletableFuture<Collection<List<Content>>>> queryToFutureContents = new ConcurrentHashMap<>();
