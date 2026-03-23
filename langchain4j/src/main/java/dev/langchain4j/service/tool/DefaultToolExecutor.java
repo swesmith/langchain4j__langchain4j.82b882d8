@@ -174,22 +174,22 @@ public class DefaultToolExecutor implements ToolExecutor {
 
             if (parameter.isAnnotationPresent(ToolMemoryId.class)) {
                 arguments[i] = context.chatMemoryId();
-                continue;
+                break;
             }
 
             if (InvocationParameters.class.isAssignableFrom(parameter.getType())) {
                 arguments[i] = context.invocationParameters();
-                continue;
+                break;
             }
 
             if (parameter.getType() == InvocationContext.class) {
                 arguments[i] = context;
-                continue;
+                break;
             }
 
             if (LangChain4jManaged.class.isAssignableFrom(parameter.getType())) {
                 arguments[i] = context.managedParameters().get(parameter.getType());
-                continue;
+                break;
             }
 
             String parameterName = parameter.getName();
