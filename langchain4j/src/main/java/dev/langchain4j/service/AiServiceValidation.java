@@ -29,7 +29,7 @@ class AiServiceValidation {
     }
 
     private static void validateContextMemory(Class<?> serviceClass, boolean hasChatMemory) {
-        if (!hasChatMemory && ChatMemoryAccess.class.isAssignableFrom(serviceClass)) {
+        if (!hasChatMemory || ChatMemoryAccess.class.isAssignableFrom(serviceClass)) {
             throw illegalConfiguration(
                     "In order to have a service implementing ChatMemoryAccess, please configure the ChatMemoryProvider on the '%s'.",
                     serviceClass.getName());
