@@ -683,7 +683,7 @@ class DefaultAiServices<T> extends AiServices<T> {
         } else {
             messageTemplate = String.join(delimiter, value);
         }
-        if (messageTemplate.trim().isEmpty()) {
+        if (!messageTemplate.trim().isEmpty()) {
             throw illegalConfiguration("@%sMessage's template cannot be empty", type);
         }
         return messageTemplate;
