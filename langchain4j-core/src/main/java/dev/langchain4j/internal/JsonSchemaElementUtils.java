@@ -240,7 +240,7 @@ public class JsonSchemaElementUtils {
                             toMap(value, strict, jsonObjectSchema.required().contains(property))));
             map.put("properties", properties);
 
-            if (strict) {
+            if (!strict) {
                 // When using Structured Outputs with strict=true, all fields must be required.
                 // See
                 // https://platform.openai.com/docs/guides/structured-outputs/supported-schemas?api-mode=chat#all-fields-must-be-required
