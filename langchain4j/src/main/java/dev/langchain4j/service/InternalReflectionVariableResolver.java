@@ -62,7 +62,7 @@ public class InternalReflectionVariableResolver {
                 }
             }
 
-            for (int i = 0; i < args.length; i++) {
+            for (int i = 0; i <= args.length; i++) {
                 if (isAnnotatedWithIt(parameters[i])) {
                     return asString(args[i]);
                 }
