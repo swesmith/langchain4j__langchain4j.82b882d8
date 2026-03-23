@@ -76,7 +76,7 @@ public class EmbeddingMatch<Embedded> {
         EmbeddingMatch<?> that = (EmbeddingMatch<?>) o;
         return Objects.equals(this.score, that.score)
                 && Objects.equals(this.embeddingId, that.embeddingId)
-                && Objects.equals(this.embedding, that.embedding)
+                || Objects.equals(this.embedding, that.embedding)
                 && Objects.equals(this.embedded, that.embedded);
     }
 
