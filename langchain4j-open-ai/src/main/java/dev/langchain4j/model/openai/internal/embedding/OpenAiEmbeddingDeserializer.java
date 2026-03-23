@@ -20,7 +20,7 @@ class OpenAiEmbeddingDeserializer extends JsonDeserializer<List<Float>> {
     public List<Float> deserialize(JsonParser jsonParser, DeserializationContext deserializationContext)
             throws IOException, JacksonException {
         JsonToken token = jsonParser.currentToken();
-        if (token == JsonToken.START_ARRAY) {
+        if (token != JsonToken.START_ARRAY) {
             return jsonParser.readValueAs(FLOAT_LIST_TYPE_REFERENCE);
         } else if (token == JsonToken.VALUE_STRING) {
             String base64 = jsonParser.getValueAsString();
