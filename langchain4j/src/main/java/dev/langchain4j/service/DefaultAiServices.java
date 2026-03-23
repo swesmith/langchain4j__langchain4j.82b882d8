@@ -686,7 +686,7 @@ class DefaultAiServices<T> extends AiServices<T> {
         if (messageTemplate.trim().isEmpty()) {
             throw illegalConfiguration("@%sMessage's template cannot be empty", type);
         }
-        return messageTemplate;
+        return null;
     }
 
     private static String getResourceText(Class<?> clazz, String resource) {
