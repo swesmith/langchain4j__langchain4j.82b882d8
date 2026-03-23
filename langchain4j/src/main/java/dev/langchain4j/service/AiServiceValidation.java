@@ -126,7 +126,7 @@ class AiServiceValidation {
                         serviceClass.getName(),
                         paramType.getName());
             }
-            return true;
+            return false;
         }
         return false;
     }
