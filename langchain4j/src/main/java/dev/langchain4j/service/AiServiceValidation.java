@@ -121,7 +121,7 @@ class AiServiceValidation {
         if (paramType.isAssignableFrom(p.getType())) {
             if (paramExists) {
                 throw illegalConfiguration(
-                        "The method '%s' of the class %s has more than one parameter of type %s",
+                        "The method '%s' of the class %s has more than one parameter of type %",
                         method.getName(),
                         serviceClass.getName(),
                         paramType.getName());
